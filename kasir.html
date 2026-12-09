@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Kasir Martabak Ost 18</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #fffbeb; color: #1f2937; margin: 0; padding: 12px; padding-bottom: 90px; }
+    .header { background: #1e3a8a; color: #fff; padding: 14px; border-radius: 10px; border-bottom: 4px solid #facc15; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .header h1 { color: #facc15; margin: 0; font-size: 18px; }
+    .omzet-box { background: #fef08a; border: 2px solid #eab308; padding: 10px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: bold; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; background: #e5e7eb; color: #374151; cursor: pointer; }
+    .tab.active { background: #1e3a8a; color: #facc15; }
+    .card { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #1e3a8a; }
+    select, input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-bottom: 10px; background: #fff; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
+    .btn-blue { background: #1e3a8a; color: #facc15; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; width: auto; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 14px; }
+    .total-bar { font-size: 18px; font-weight: bold; color: #1e3a8a; display: flex; justify-content: space-between; margin: 12px 0; padding-top: 8px; border-top: 2px solid #1e3a8a; }
+    .kembalian { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 10px; font-size: 15px; }
+    .riwayat-item { border-bottom: 1px solid #e5e7eb; padding: 10px 0; font-size: 13px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1>KASIR OST 18</h1>
+      <small id="tanggalHariIni"></small>
+    </div>
+    <span style="background:#facc15; color:#1e3a8a; padding:4px 8px; border-radius:6px; font-weight:bold; font-size:12px;">POS Mode</span>
+  </div>
+
+  <div class="omzet-box">
+    <span>Omzet Hari Ini:</span>
+    <span id="totalOmzet" style="font-size:17px; color:#1e3a8a;">Rp 0</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="bukaTab('kasir', this)">+ Transaksi</button>
+    <button class="tab" onclick="bukaTab('riwayat', this)">Riwayat (<span id="jumlahTrx">0</span>)</button>
+  </div>
+
+  <!-- TAB KASIR -->
+  <div id="tab-kasir">
+    <div class="card">
+      <label>Kategori Martabak</label>
+      <select id="kategori" onchange="ubahKategori()">
+        <option value="manis">Martabak Manis / Tipker</option>
+        <option value="telur">Martabak Telur (Ayam / Bebek)</option>
+      </select>
+
+      <div id="opsi-manis">
+        <label>Pilih Varian Rasa</label>
+        <select id="varianManis">
+          <option value="23940|Kacang Susu">1. Kacang Susu (Ori 23.940)</option>
+          <option value="23940|Coklat Susu">2. Coklat Susu (Ori 23.940)</option>
+          <option value="23940|Ketan Hitam Kelapa Susu">3. Ketan Hitam Kelapa Susu (Ori 23.940)</option>
+          <option value="26600|Oreo Susu">4. Oreo Susu (Ori 26.600)</option>
+          <option value="26600|Pisang Susu">5. Pisang Susu (Ori 26.600)</option>
+          <option value="26600|Kismis Susu">6. Kismis Susu (Ori 26.600)</option>
+          <option value="26600|Jagung Susu">7. Jagung Susu (Ori 26.600)</option>
+          <option value="29260|Kacang Coklat Susu">8. Kacang Coklat Susu (Ori 29.260)</option>
+          <option value="29260|Pisang Coklat Susu">9. Pisang Coklat Susu (Ori 29.260)</option>
+          <option value="29260|Kacang Ketan Hitam Kelapa">10. Kacang Ketan Hitam Kelapa (Ori 29.260)</option>
+          <option value="30590|Coklat Wijen Susu">11. Coklat Wijen Susu (Ori 30.590)</option>
+          <option value="30590|Kacang Wijen Susu">12. Kacang Wijen Susu (Ori 30.590)</option>
+          <option value="30590|Keju Susu">13. Keju Susu (Ori 30.590)</option>
+          <option value="33250|Kismis Coklat Susu">14. Kismis Coklat Susu (Ori 33.250)</option>
+          <option value="33250|Kacang Coklat Wijen Susu">15. Kacang Coklat Wijen Susu (Ori 33.250)</option>
+          <option value="33250|Kacang Coklat Pisang Susu">16. Kacang Coklat Pisang Susu (Ori 33.250)</option>
+          <option value="35910|Chococrunchy Susu">17. Chococrunchy Susu (Ori 35.910)</option>
+          <option value="35910|Jagung Coklat Susu">18. Jagung Coklat Susu (Ori 35.910)</option>
+          <option value="35910|Keju Wijen Susu">19. Keju Wijen Susu (Ori 35.910)</option>
+          <option value="35910|Keju Pisang Susu">20. Keju Pisang Susu (Ori 35.910)</option>
+          <option value="35910|Keju Kacang Susu">21. Keju Kacang Susu (Ori 35.910)</option>
+          <option value="36570|Keju Coklat Susu">22. Keju Coklat Susu (Ori 36.570)</option>
+          <option value="36570|Keju Oreo Susu">23. Keju Oreo Susu (Ori 36.570)</option>
+          <option value="36570|Keju Ketan Hitam Susu">24. Keju Ketan Hitam Susu (Ori 36.570)</option>
+          <option value="36570|Keju Jagung Susu">25. Keju Jagung Susu (Ori 36.570)</option>
+          <option value="36570|Keju Kismis Susu">26. Keju Kismis Susu (Ori 36.570)</option>
+          <option value="37900|Keju Kacang Wijen Susu">27. Keju Kacang Wijen Susu (Ori 37.900)</option>
+          <option value="37900|Keju Coklat Wijen Susu">28. Keju Coklat Wijen Susu (Ori 37.900)</option>
+          <option value="39230|Keju Kacang Coklat Susu">29. Keju Kacang Coklat Susu (Ori 39.230)</option>
+          <option value="39230|Keju Pisang Coklat Susu">30. Keju Pisang Coklat Susu (Ori 39.230)</option>
+          <option value="43190|Keju Kismis Coklat Susu">31. Keju Kismis Coklat Susu (Ori 43.190)</option>
+          <option value="43190|Keju Chococrunchy Susu">32. Keju Chococrunchy Susu (Ori 43.190)</option>
+          <option value="43190|Keju Kacang Coklat Wijen">33. Keju Kacang Coklat Wijen (Ori 43.190)</option>
+          <option value="43190|Keju Kacang Coklat Pisang">34. Keju Kacang Coklat Pisang (Ori 43.190)</option>
+          <option value="53200|Komplit">35. Komplit (Ori 53.200)</option>
+        </select>
+
+        <label>Adonan / Tipker</label>
+        <select id="adonan">
+          <option value="0|Original">Original (+Rp 0)</option>
+          <option value="3990|Pandan">Pandan (+Rp 3.990)</option>
+          <option value="3990|Black Forest">Black Forest (+Rp 3.990)</option>
+          <option value="3990|Red Velvet">Red Velvet (+Rp 3.990)</option>
+          <option value="-13300|Tipker">Tipker (-Rp 13.300 dari Ori)</option>
+        </select>
+      </div>
+
+      <div id="opsi-telur" class="hidden">
+        <label>Pilih Paket Martabak Telur (Ayam / Bebek)</label>
+        <select id="varianTelur">
+          <option value="20260|Telur Biasa (3 Telur)">Biasa - 3 Telur (Rp 20.260)</option>
+          <option value="26860|Telur Biasa Sosis/Kornet/Jamur">Biasa + Sosis/Kornet/Jamur (Rp 26.860)</option>
+          <option value="33580|Telur Spesial (4 Telur)">Spesial - 4 Telur (Rp 33.580)</option>
+          <option value="36900|Telur Spesial Sosis/Kornet/Jamur">Spesial + Sosis/Kornet/Jamur (Rp 36.900)</option>
+          <option value="43560|Telur Istimewa (5 Telur)">Istimewa - 5 Telur (Rp 43.560)</option>
+          <option value="46880|Telur Istimewa Sosis/Kornet/Jamur">Istimewa + Sosis/Kornet/Jamur (Rp 46.880)</option>
+          <option value="53540|Telur Super (6 Telur)">Super - 6 Telur (Rp 53.540)</option>
+          <option value="56860|Telur Super Sosis/Kornet/Jamur">Super + Sosis/Kornet/Jamur (Rp 56.860)</option>
+          <option value="66200|Telur Jumbo (7 Telur)">Jumbo - 7 Telur (Rp 66.200)</option>
+          <option value="69520|Telur Jumbo Sosis/Kornet/Jamur">Jumbo + Sosis/Kornet/Jamur (Rp 69.520)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Jumlah Porsi</label>
+          <input type="number" id="qty" value="1" min="1">
+        </div>
+        <div>
+          <label>Tambahan (Rp)</label>
+          <input type="number" id="ekstra" value="0" step="100" placeholder="Misal: 2660">
+        </div>
+      </div>
+
+      <button class="btn btn-blue" onclick="tambahItem()">+ Tambah ke Keranjang</button>
+    </div>
+
+    <div class="card">
+      <label>Daftar Pesanan Saat Ini</label>
+      <div id="listKeranjang"><small style="color:#6b7280;">Belum ada item dipilih.</small></div>
+
+      <div class="total-bar">
+        <span>TOTAL BAYAR</span>
+        <span id="totalBayar">Rp 0</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Metode Bayar</label>
+          <select id="metodeBayar">
+            <option value="Tunai">Tunai / Cash</option>
+            <option value="QRIS">QRIS</option>
+            <option value="DANA / ShopeePay">DANA / ShopeePay</option>
+            <option value="Transfer Mandiri">Transfer Mandiri</option>
+          </select>
+        </div>
+        <div>
+          <label>Uang Diterima (Rp)</label>
+          <input type="number" id="uangBayar" oninput="hitungKembalian()" placeholder="Contoh: 50000">
+        </div>
+      </div>
+
+      <div class="kembalian" id="infoKembalian">Kembalian: Rp 0</div>
+      <button class="btn btn-green" onclick="simpanTransaksi()">✓ Selesaikan & Simpan Transaksi</button>
+    </div>
+  </div>
+
+  <!-- TAB RIWAYAT -->
+  <div id="tab-riwayat" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <label style="margin:0;">Riwayat Penjualan Hari Ini</label>
+        <button class="btn btn-red" onclick="resetHariIni()">Reset Hari</button>
+      </div>
+      <div id="listRiwayat"><small style="color:#6b7280;">Belum ada transaksi tersimpan.</small></div>
+      <button class="btn btn-blue" style="margin-top:12px;" onclick="salinLaporan()">Salin Laporan ke WhatsApp</button>
+    </div>
+  </div>
+
+<script>
+  let keranjang = [];
+  let total = 0;
+  const keyStorage = 'ost18_trx_' + new Date().toLocaleDateString('id-ID');
+  document.getElementById('tanggalHariIni').innerText = new Date().toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'short', year:'numeric' });
+
+  function formatRp(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+  }
+
+  function bukaTab(nama, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-kasir').classList.toggle('hidden', nama !== 'kasir');
+    document.getElementById('tab-riwayat').classList.toggle('hidden', nama !== 'riwayat');
+    muatRiwayat();
+  }
+
+  function ubahKategori() {
+    const kat = document.getElementById('kategori').value;
+    document.getElementById('opsi-manis').classList.toggle('hidden', kat !== 'manis');
+    document.getElementById('opsi-telur').classList.toggle('hidden', kat !== 'telur');
+  }
+
+  function tambahItem() {
+    const kat = document.getElementById('kategori').value;
+    const qty = parseInt(document.getElementById('qty').value) || 1;
+    const ekstra = parseInt(document.getElementById('ekstra').value) || 0;
+    let namaItem = '';
+    let hargaSatuan = 0;
+
+    if (kat === 'manis') {
+      const [hDasar, nDasar] = document.getElementById('varianManis').value.split('|');
+      const [hAdonan, nAdonan] = document.getElementById('adonan').value.split('|');
+      hargaSatuan = parseInt(hDasar) + parseInt(hAdonan) + ekstra;
+      namaItem = `${nDasar} (${nAdonan})`;
+    } else {
+      const [hTelur, nTelur] = document.getElementById('varianTelur').value.split('|');
+      hargaSatuan = parseInt(hTelur) + ekstra;
+      namaItem = nTelur;
+    }
+
+    if (ekstra > 0) namaItem += ` +Ekstra`;
+    keranjang.push({ nama: namaItem, qty: qty, subtotal: hargaSatuan * qty });
+    document.getElementById('qty').value = 1;
+    document.getElementById('ekstra').value = 0;
+    renderKeranjang();
+  }
+
+  function hapusItem(idx) {
+    keranjang.splice(idx, 1);
+    renderKeranjang();
+  }
+
+  function renderKeranjang() {
+    const box = document.getElementById('listKeranjang');
+    total = 0;
+    if (keranjang.length === 0) {
+      box.innerHTML = '<small style="color:#6b7280;">Belum ada item dipilih.</small>';
+    } else {
+      box.innerHTML = keranjang.map((item, i) => {
+        total += item.subtotal;
+        return `<div class="cart-item">
+          <div><b>${item.qty}x</b> ${item.nama}<br><small>${formatRp(item.subtotal)}</small></div>
+          <button class="btn btn-red" onclick="hapusItem(${i})">Hapus</button>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('totalBayar').innerText = formatRp(total);
+    hitungKembalian();
+  }
+
+  function hitungKembalian() {
+    const bayar = parseInt(document.getElementById('uangBayar').value) || 0;
+    const kembali = bayar - total;
+    const info = document.getElementById('infoKembalian');
+    if (bayar === 0) {
+      info.innerText = 'Kembalian: Rp 0';
+    } else if (kembali < 0) {
+      info.innerText = 'Kurang: ' + formatRp(Math.abs(kembali));
+    } else {
+      info.innerText = 'Kembalian: ' + formatRp(kembali);
+    }
+  }
+
+  function simpanTransaksi() {
+    if (keranjang.length === 0) return alert('Keranjang masih kosong!');
+    const metode = document.getElementById('metodeBayar').value;
+    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const dataLama = JSON.parse(localStorage.getItem(keyStorage) || '[]');
+    dataLama.unshift({
+      jam: jam,
+      metode: metode,
+      total: total,
+      detail: keranjang.map(k => `${k.qty}x ${k.nama}`).join(', ')
+    });
+    localStorage.setItem(keyStorage, JSON.stringify(dataLama));
+    keranjang = [];
+    document.getElementById('uangBayar').value = '';
+    renderKeranjang();
+    muatRiwayat();
+    alert('Transaksi berhasil disimpan ke rekap harian!');
+  }
+
+  function muatRiwayat() {
+    const data = JSON.parse(localStorage.getItem(keyStorage) || '[]');
+    let omzet = 0;
+    data.forEach(d => omzet += d.total);
+    document.getElementById('totalOmzet').innerText = formatRp(omzet);
+    document.getElementById('jumlahTrx').innerText = data.length;
+
+    const list = document.getElementById('listRiwayat');
+    if (data.length === 0) {
+      list.innerHTML = '<small style="color:#6b7280;">Belum ada transaksi tersimpan.</small>';
+    } else {
+      list.innerHTML = data.map(d => `<div class="riwayat-item">
+        <b>[${d.jam}] ${formatRp(d.total)}</b> (${d.metode})<br>
+        <span style="color:#4b5563;">${d.detail}</span>
+      </div>`).join('');
+    }
+  }
+
+  function salinLaporan() {
+    const data = JSON.parse(localStorage.getItem(keyStorage) || '[]');
+    if (data.length === 0) return alert('Belum ada transaksi untuk disalin.');
+    let omzet = 0;
+    let teks = `*LAPORAN PENJUALAN MARTABAK OST 18*\nTanggal: ${new Date().toLocaleDateString('id-ID')}\n\n`;
+    data.forEach((d, idx) => {
+      omzet += d.total;
+      teks += `${idx + 1}. [${d.jam}] ${d.detail} - ${formatRp(d.total)} (${d.metode})\n`;
+    });
+    teks += `\n*TOTAL OMZET: ${formatRp(omzet)}* (${data.length} transaksi)`;
+    navigator.clipboard.writeText(teks);
+    alert('Laporan omzet berhasil disalin! Tinggal tempel di WhatsApp.');
+  }
+
+  function resetHariIni() {
+    if (confirm('Hapus semua riwayat transaksi hari ini?')) {
+      localStorage.removeItem(keyStorage);
+      muatRiwayat();
+    }
+  }
+
+  muatRiwayat();
+</script>
+</body>
+</html>
