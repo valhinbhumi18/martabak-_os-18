@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martabak Ost 18 - Menu & Pemesanan</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #fffbeb;
+        color: #1f2937;
+        padding: 15px;
+        margin: 0;
+      }
+
+      .header {
+        background-color: #1e3a8a;
+        color: white;
+        padding: 18px 15px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 15px;
+        border-bottom: 4px solid #facc15;
+      }
+
+      .header h1 {
+        color: #facc15;
+        margin: 0 0 5px 0;
+        font-size: 24px;
+      }
+
+      .header p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      h2 {
+        color: #1e3a8a;
+        border-bottom: 2px solid #facc15;
+        padding-bottom: 5px;
+      }
+
+      img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #dddddd;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        background-color: white;
+      }
+
+      th {
+        background-color: #1e3a8a;
+        color: #facc15;
+        padding: 10px;
+        text-align: left;
+      }
+
+      td {
+        padding: 8px 10px;
+        border: 1px solid #dddddd;
+      }
+
+      .kotak-form {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #dddddd;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #cccccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 15px;
+      }
+
+      button {
+        width: 100%;
+        background-color: #16a34a;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+
+      .info-bayar {
+        background-color: #fef9c3;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #fde047;
+        font-size: 13px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="header">
+      <h1>Martabak Ost 18</h1>
+      <p>Martabak Manis, Tipker, Telur Ayam & Telur Bebek</p>
+    </div>
+
+    <h2>Daftar Menu Lengkap</h2>
+    <img src="IMG_20261209_032017.jpg" alt="Daftar Menu Martabak Ost 18">
+
+    <h2>Menu Populer</h2>
+    <table>
+      <tr>
+        <th>Menu Favorit</th>
+        <th>Harga</th>
+      </tr>
+      <tr>
+        <td>Kacang / Coklat Susu (Original)</td>
+        <td>Rp 23.940</td>
+      </tr>
+      <tr>
+        <td>Keju Susu (Original)</td>
+        <td>Rp 30.590</td>
+      </tr>
+      <tr>
+        <td>Keju Coklat Susu (Original)</td>
+        <td>Rp 35.910</td>
+      </tr>
+      <tr>
+        <td>Tipker Keju Coklat</td>
+        <td>Rp 19.950</td>
+      </tr>
+      <tr>
+        <td>Martabak Telur Ayam Spesial</td>
+        <td>Rp 33.580</td>
+      </tr>
+      <tr>
+        <td>Martabak Telur Bebek Spesial</td>
+        <td>Rp 33.580</td>
+      </tr>
+    </table>
+
+    <h2>Formulir Pemesanan</h2>
+    <div class="kotak-form">
+      <label>Nama Pemesan:</label><br>
+      <input type="text" id="nama" placeholder="Ketik nama kamu..."><br><br>
+
+      <label>Pilih Jenis Adonan / Kategori:</label><br>
+      <select id="adonan">
+        <option>Martabak Manis - Original</option>
+        <option>Martabak Manis - Pandan</option>
+        <option>Martabak Manis - Black Forest</option>
+        <option>Martabak Manis - Red Velvet</option>
+        <option>Tipker (Tipis Kering)</option>
+        <option>Martabak Telur Ayam</option>
+        <option>Martabak Telur Bebek</option>
+      </select><br><br>
+
+      <label>Varian Topping / Tingkat Telur:</label><br>
+      <input type="text" id="varian" placeholder="Contoh: Keju Coklat Susu / Telur Spesial"><br><br>
+
+      <label>Jumlah Porsi:</label><br>
+      <input type="number" id="jumlah" value="1" min="1"><br><br>
+
+      <label>Metode Ambil & Alamat:</label><br>
+      <input type="text" id="catatan" placeholder="Contoh: Pickup / Antar ke Jl. ..."><br><br>
+
+      <button type="button" onclick="kirimWA()">Pesan via WhatsApp</button>
+
+      <div class="info-bayar">
+        <strong>Info Pembayaran & Pesanan:</strong><br>
+        • Tersedia pembayaran via ShopeePay, DANA, Mandiri, & QRIS.<br>
+        • Ambil sendiri (pickup) mengikuti harga di tempat.
+      </div>
+    </div>
+
+    <script>
+      function kirimWA() {
+        var nama = document.getElementById("nama").value;
+        var adonan = document.getElementById("adonan").value;
+        var varian = document.getElementById("varian").value;
+        var jumlah = document.getElementById("jumlah").value;
+        var catatan = document.getElementById("catatan").value;
+
+        var pesan = "Halo Martabak Ost 18, saya mau pesan:%0A"
+                  + "- Nama: " + nama + "%0A"
+                  + "- Kategori: " + adonan + "%0A"
+                  + "- Varian: " + varian + "%0A"
+                  + "- Jumlah: " + jumlah + " porsi%0A"
+                  + "- Keterangan: " + catatan;
+
+        window.location.href = "https://wa.me/6285700863256?text=" + pesan;
+      }
+    </script>
+
+  </body>
+</html>
